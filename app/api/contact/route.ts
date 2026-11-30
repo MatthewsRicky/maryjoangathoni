@@ -1,3 +1,4 @@
+import { processFetch } from "next/dist/client/components/router-reducer/fetch-server-response";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { z } from "zod";
@@ -97,7 +98,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: true });
     }
 
-    if (!process.env.RESEND_API_KEY || !process.env.CONTACT_EMAIL) {
+    if (
+      !process.env.RESEND_API_KEY ||
+      !process.env.RESEND_FROM_EMAIL ||
+      !process.env.CONTACT_EMAIL
+    ) {
       console.error("Contact form email environment variables are missing.");
 
       return NextResponse.json(
@@ -107,7 +112,7 @@ export async function POST(request: Request) {
     }
 
     const { data, error } = await resend.emails.send({
-      from: "MJ Destination Event Planners <onboarding@resend.dev>",
+      from: process.env.RESEND_FROM_EMAIL,
       to: [process.env.CONTACT_EMAIL],
       replyTo: enquiry.email,
       subject: `New ${enquiry.eventType} Enquiry — ${enquiry.name}`,
