@@ -1,20 +1,21 @@
+import Hero from "@/components/sections/home/Hero";
+import Introduction from "@/components/sections/home/Introduction";
+import ServicesPreview from "@/components/sections/home/ServicesPreview";
+import FeaturedPortfolio from "@/components/sections/home/FeaturedPortfolio";
+import FounderPreview from "@/components/sections/home/FounderPreview";
+import Testimonials from "@/components/sections/home/Testimonials";
+import ConsultationCTA from "@/components/sections/home/ConsultationCTA";
+
 export default function HomePage() {
   return (
-    <main className="min-h-screen flex items-center justify-center px-6">
-      <div className="text-center">
-        <p className="eyebrow mb-5">MJ Destination Event Planners</p>
-
-        <h1 className="font-heading text-5xl md:text-7xl">
-          Crafting soulful experiences.
-        </h1>
-
-        <div className="gold-line mx-auto my-7" />
-
-        <p className="max-w-md mx-auto text-sm text-[#817B74]">
-          Thoughtfully planned weddings, private celebrations and corporate
-          events in Kenya.
-        </p>
-      </div>
-    </main>
+    <>
+      <Hero />
+      <Introduction />
+      <ServicesPreview />
+      <FeaturedPortfolio />
+      <FounderPreview />
+      <Testimonials />
+      <ConsultationCTA />
+    </>
   );
 }
