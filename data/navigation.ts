@@ -19,17 +19,14 @@ export const mainNavigation: NavigationItem[] = [
       },
       {
         label: "Private Events",
-        href: "/services/private-events",
+        href: "/services/private-parties",
       },
-      {
-        label: "Corporate Events",
-        href: "/services/corporate-events",
-      },
+      
     ],
   },
   {
-    label: "Portfolio",
-    href: "/portfolio",
+    label: "Gallery",
+    href: "/gallery",
   },
   {
     label: "Contact",
