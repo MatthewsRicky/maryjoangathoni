@@ -1,26 +1,167 @@
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand colours */
+  --brand-ivory: #f8f5ef;
+  --brand-sand: #d9c7b5;
+  --brand-champagne: #b69a5a;
+  --brand-muted-rose: #8b6f68;
+  --brand-charcoal: #34312f;
+
+  /* Supporting colours */
+  --color-white: #ffffff;
+  --color-soft-white: #fcfaf7;
+  --color-warm-gray: #817b74;
+  --color-border: #e8e0d6;
+
+  /* Typography */
+  --font-heading: var(--font-cormorant);
+  --font-body: var(--font-dm-sans);
+
+  /* Layout */
+  --container-width: 1440px;
+  --page-gutter: clamp(1.25rem, 5vw, 5rem);
+
+  /* Motion */
+  --ease-elegant: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ivory: var(--brand-ivory);
+  --color-sand: var(--brand-sand);
+  --color-champagne: var(--brand-champagne);
+  --color-muted-rose: var(--brand-muted-rose);
+  --color-charcoal: var(--brand-charcoal);
+
+  --font-serif: var(--font-heading);
+  --font-sans: var(--font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--color-ivory);
+  color: var(--color-charcoal);
+  font-family: var(--font-body), sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+/* button,
+a {
+  -webkit-tap-highlight-color: transparent;
+} */
+
+/* a {
+  color: inherit;
+  text-decoration: none;
+} */
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--color-champagne);
+  color: var(--color-white);
+}
+
+/* Typography */
+
+.font-heading {
+  font-family: var(--font-heading), serif;
+}
+
+.font-body {
+  font-family: var(--font-body), sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading), serif;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+/* Layout utilities */
+
+.container-site {
+  width: min(
+    calc(100% - (var(--page-gutter) * 2)),
+    var(--container-width)
+  );
+  margin-inline: auto;
+}
+
+.section-padding {
+  padding-block: clamp(4rem, 8vw, 8rem);
+}
+
+.section-heading {
+  font-family: var(--font-heading), serif;
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+/* Brand details */
+
+.eyebrow {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-muted-rose);
+}
+
+.gold-line {
+  width: 48px;
+  height: 1px;
+  background: var(--color-champagne);
+}
+
+/* Accessibility */
+
+:focus-visible {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

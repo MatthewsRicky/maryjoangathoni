@@ -1,0 +1,32 @@
+public/images/
+│
+├── brand/
+│   ├── mj-logo.png
+│   ├── mj-logo-light.png
+│   └── favicon.png
+│
+├── hero/
+│   ├── hero-wedding.jpg
+│   └── hero-mobile.jpg
+│
+├── founder/
+│   └── maryjoan-portrait.jpg
+│
+├── weddings/
+│   ├── wedding-01.jpg
+│   ├── wedding-02.jpg
+│   └── ...
+│
+├── private-events/
+│   ├── engagement-01.jpg
+│   ├── celebration-01.jpg
+│   └── ...
+│
+├── corporate-events/
+│   ├── corporate-01.jpg
+│   └── ...
+│
+└── events/
+    ├── event-01/
+    ├── event-02/
+    └── ...
